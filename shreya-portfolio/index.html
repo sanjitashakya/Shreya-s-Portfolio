@@ -333,6 +333,14 @@ figcaption{font-style:italic;font-size:14px;color:var(--muted);margin-top:8px}
 
 @media (prefers-reduced-motion:reduce){.mark path{stroke-dashoffset:0}.hero .photo::after{opacity:0}.margin-note{opacity:1}.sk-el{transition:none}}
 
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ref{border:1px solid var(--ink);padding:14px 16px;background:var(--surface);transition:box-shadow .2s,transform .2s}
+.ref:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--red)}
+.ref b{display:block;font-family:var(--display);font-weight:800;font-size:19px;color:var(--ink);line-height:1.2}
+.ref span{display:block;font-size:15px;line-height:1.35;margin-top:2px}
+.ref a{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--red);border-bottom:1px solid currentColor}
+@media (max-width:640px){.refs{grid-template-columns:1fr}}
+
 /* ===== Section heads ===== */
 section.block{padding:96px 0 0}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:32px;border-bottom:4px solid var(--ink)}
@@ -587,7 +595,6 @@ footer a:hover{color:var(--red)}
         <div class="photo"><span class="stamp">Press</span><img src="assets/images/shreya.jpg" alt="Shreya Shrestha" width="900" height="900" fetchpriority="high"></div>
         <figcaption>Shreya Shrestha, Staff Writer at Nepal Connect.</figcaption>
       </figure>
-      <div class="stats" id="stats"></div>
     </div>
   </section>
 
@@ -750,6 +757,13 @@ footer a:hover{color:var(--red)}
             <p class="d">Wrote product listings, researched platforms, created and posted photos and videos, and built connections with customers.</p>
           </div>
         </div>
+        <h3 class="sub gap reveal">References</h3>
+        <div class="refs reveal">
+          <div class="ref"><b>Kushal Basnet</b><span>Managing Editor, Nepal Connect</span><a href="tel:+9779866274765">+977 986-6274765</a></div>
+          <div class="ref"><b>Barend Toet</b><span>Editor, Nepal Connect</span><a href="tel:+31625095913">+31 6 25095913</a></div>
+          <div class="ref"><b>Kamal D. Bhattarai</b><span>Editor, The Annapurna Express</span><a href="tel:+9779841522898">+977 984-1522898</a></div>
+          <div class="ref"><b>Pratik Ghimire</b><span>Correspondent, The Annapurna Express</span><a href="tel:+9779851233150">+977 985-1233150</a></div>
+        </div>
       </div>
 
       <div>
@@ -843,7 +857,7 @@ footer a:hover{color:var(--red)}
   // ---- Stats ----
   const total = D.nc.length + D.ae.length;
   const first = [...D.ae, ...D.nc].map(s => s.date).filter(Boolean).sort()[0] || '2024';
-  $('#stats').innerHTML =
+  if ($('#stats')) $('#stats').innerHTML =
     `<div class="stat"><b data-count="${total}">${total}</b><span>published stories</span></div>
      <div class="stat"><b data-count="6">6</b><span>fellowships &amp; trainings</span></div>
      <div class="stat"><b>${first.slice(0,4)}</b><span>first byline</span></div>`;
