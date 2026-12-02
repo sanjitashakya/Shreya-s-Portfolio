@@ -2,166 +2,530 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shreya Shrestha — CV</title>
-<!-- Edit this file, open it in Chrome, press Ctrl+P and choose "Save as PDF"
-     (A4, margins: None, background graphics: on). Save it as
-     assets/Shreya-Shrestha-CV.pdf to replace the one on the site. -->
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- HOW TO UPDATE THE PDF
+     Edit this file, open it in Chrome, press Ctrl+P → Save as PDF
+     (Paper: A4 · Margins: None · Background graphics: ON).
+     Save it as assets/Shreya-Shrestha-CV.pdf to replace the one on the site.
+     The animations only play on screen; the printed/PDF version is static. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,400;1,9..144,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   @page{size:A4;margin:0}
-  :root{--ink:#2A1B3D;--soft:#5B4A70;--muted:#8A7BA0;--pink:#FF6FA5;--marigold:#FFB627;--sky:#6EC1FF;--mint:#3CCB9B;--lilac:#B69CFF;--tomato:#FF7A59}
+  :root{
+    --paper:#F7F3EA;      /* newsprint */
+    --ink:#16130F;        /* headline ink */
+    --body:#2E2A24;       /* body copy */
+    --muted:#7A7266;      /* datelines */
+    --rule:#16130F;
+    --hair:#CFC6B5;       /* hairline rules */
+    --red:#C1272D;        /* masthead red */
+    --red-soft:#F1DCD6;
+    --serif:'Source Serif 4',Georgia,serif;
+    --display:'Fraunces',Georgia,serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body{font-family:'Nunito',sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.42;background:#fff}
-  .page{width:210mm;height:297mm;padding:12mm 14mm 10mm;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 58mm;grid-template-rows:auto 1fr;gap:0 9mm}
   a{color:inherit;text-decoration:none}
-  h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;line-height:1.05}
+  body{font-family:var(--serif);color:var(--body);font-size:9.3pt;line-height:1.42;background:#2B2822}
 
-  header{grid-column:1/-1;display:flex;align-items:center;gap:7mm;padding-bottom:4mm;margin-bottom:4mm;border-bottom:2pt solid var(--ink)}
-  .photo{width:30mm;height:30mm;border-radius:50%;border:2pt solid var(--ink);overflow:hidden;flex-shrink:0;box-shadow:2mm 2mm 0 var(--pink)}
-  .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-  h1{font-size:32pt;font-weight:800;letter-spacing:-.04em}
-  .role{font-size:12.5pt;font-weight:700;color:var(--soft);margin-top:1.5mm}
-  .contact{display:flex;flex-wrap:wrap;gap:2mm 3mm;margin-top:3mm}
-  .tag{display:inline-block;border:1.4pt solid var(--ink);border-radius:99px;padding:.6mm 3mm;font-weight:700;font-size:8.8pt;background:var(--c,#fff)}
+  /* ---------- the sheet ---------- */
+  .page{width:210mm;height:297mm;padding:10mm 13mm 9mm;background:var(--paper);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .page::after{ /* faint paper grain */
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:radial-gradient(rgba(0,0,0,.05) .5px,transparent .6px);background-size:3px 3px}
 
-  h2{font-size:14pt;font-weight:800;margin:0 0 3mm;display:flex;align-items:center;gap:2.5mm}
-  h2::before{content:"";width:3.2mm;height:3.2mm;border-radius:50%;background:var(--c,var(--pink));border:1.2pt solid var(--ink)}
-  section+section{margin-top:5mm}
-  .summary{font-size:10pt;color:var(--soft)}
+  .mono{font-family:var(--mono);font-size:6.8pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+  .rule{height:0;border-top:.8pt solid var(--rule);transform-origin:left}
+  .rule.thick{border-top-width:2.6pt}
+  .rule.double{border-top:3pt double var(--rule)}
 
-  .job{position:relative;padding-left:5mm;border-left:1.5pt dashed var(--muted);padding-bottom:3mm}
-  .job:last-child{padding-bottom:0}
-  .job::before{content:"";position:absolute;left:-2.1mm;top:1mm;width:3.4mm;height:3.4mm;border-radius:50%;background:var(--c);border:1.2pt solid var(--ink)}
-  .job h3{font-size:12pt;font-weight:700}
-  .job .at{font-weight:700;color:var(--soft)}
-  .job .when{font-weight:800;color:var(--muted);font-size:8.8pt}
-  .job ul{margin-top:1.5mm;padding-left:4mm;color:var(--soft)}
-  .job li{margin-bottom:.4mm}
-  .job li::marker{color:var(--pink)}
+  /* top strip */
+  .strip{display:flex;justify-content:space-between;align-items:center;padding:0 0 1.6mm;color:var(--muted)}
+  .strip .red{color:var(--red)}
 
-  .stories{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}
-  .stories li{padding:1.3mm 0;border-bottom:.8pt solid #E5DDF3}
-  .stories li:nth-last-child(-n+2){border-bottom:none}
-  .stories b{display:block;font-weight:800;font-size:9.6pt;line-height:1.25}
-  .stories span{font-size:8.4pt;color:var(--muted);font-weight:700}
+  /* masthead */
+  .masthead{text-align:center;padding:2.6mm 0 2mm}
+  .kicker{color:var(--red);margin-bottom:1.6mm}
+  h1{font-family:var(--display);font-weight:900;font-size:46pt;line-height:.9;letter-spacing:-.035em;color:var(--ink);font-variation-settings:"opsz" 144}
+  .deck{font-family:var(--display);font-style:italic;font-size:12.5pt;color:var(--body);margin-top:2.2mm}
 
-  aside{background:#F3EEFF;border:1.5pt solid var(--ink);border-radius:5mm;padding:5mm;align-self:start}
-  aside section+section{margin-top:5mm}
-  aside h2{font-size:12pt}
-  .pills{display:flex;flex-wrap:wrap;gap:1.6mm}
-  .num{display:flex;align-items:baseline;gap:2mm;margin-bottom:1.5mm}
-  .num b{font-family:'Bricolage Grotesque';font-size:20pt;font-weight:800}
-  .num span{font-weight:700;color:var(--soft);font-size:9pt}
-  aside p{color:var(--soft);font-size:9.4pt}
-  .edu h3{font-size:10.5pt}
-  .blob{position:absolute;border-radius:50%;border:1.5pt solid var(--ink)}
-  .b1{width:34mm;height:34mm;background:var(--marigold);right:-12mm;top:-12mm}
-  .b2{width:10mm;height:10mm;background:var(--sky);right:26mm;top:8mm}
+  .contact{display:flex;justify-content:center;flex-wrap:nowrap;gap:0;padding:1.7mm 0}
+  .contact a,.contact span{font-family:var(--mono);font-size:6.6pt;font-weight:500;letter-spacing:.02em;color:var(--ink);padding:0 2.2mm;white-space:nowrap;border-left:.6pt solid var(--hair)}
+  .contact > :first-child{border-left:none}
+
+  /* grid */
+  .cols{display:grid;grid-template-columns:1fr 57mm;gap:0 6mm;flex:1;min-height:0;margin-top:3.5mm}
+  .main{min-width:0}
+  .side{border-left:.8pt solid var(--rule);padding-left:5.5mm}
+
+  h2{font-family:var(--mono);font-size:7.4pt;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:2mm;margin-bottom:2.6mm}
+  h2::before{content:"";width:2.2mm;height:2.2mm;background:var(--red);flex-shrink:0}
+  h2::after{content:"";flex:1;border-top:.8pt solid var(--rule)}
+  section+section{margin-top:4.2mm}
+  .skills-row section,.two section{margin-top:0}
+
+  /* lead story: profile */
+  .lead{display:grid;grid-template-columns:34mm 1fr;gap:5mm;align-items:start}
+  figure{margin:0}
+  .photo{position:relative;width:34mm;height:38mm;overflow:hidden;border:.8pt solid var(--ink)}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.08)}
+  .photo::after{content:"";position:absolute;inset:0;background:var(--red);mix-blend-mode:screen;opacity:.0}
+  figcaption{font-family:var(--serif);font-style:italic;font-size:7pt;color:var(--muted);margin-top:1.2mm;line-height:1.3}
+  .lead-head{font-family:var(--display);font-weight:800;font-size:15pt;line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin-bottom:2mm}
+  .lead p.body{font-size:9.2pt;line-height:1.45;text-align:justify;hyphens:auto}
+  .lead p.body b{font-family:var(--mono);font-size:7.4pt;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:600}
+  .byline{margin-top:2.4mm;color:var(--muted)}
+
+  /* experience */
+  .job{display:grid;grid-template-columns:22mm 1fr;gap:0 4mm;padding:2.2mm 0;border-top:.6pt solid var(--hair)}
+  .job:first-of-type{border-top:none;padding-top:0}
+  .job .when{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.06em;color:var(--red);text-transform:uppercase;line-height:1.5;padding-top:.8mm}
+  .job .when small{display:block;color:var(--muted);font-weight:500;letter-spacing:.04em}
+  .job h3{font-family:var(--display);font-weight:800;font-size:12pt;line-height:1.1;color:var(--ink);letter-spacing:-.01em}
+  .job .at{font-style:italic;color:var(--muted);font-size:9pt;margin-top:.3mm}
+  .job ul{list-style:none;margin-top:1.4mm}
+  .job li{position:relative;padding-left:3.6mm;margin-bottom:.3mm}
+  .job li::before{content:"";position:absolute;left:0;top:.62em;width:1.6mm;border-top:.9pt solid var(--red)}
+  .job.compact h3{font-size:10.5pt;display:inline}
+  .job.compact .at{display:inline;margin-left:1.5mm}
+  .job.compact p.d{margin-top:.8mm}
+
+  /* sidebar */
+  .stat{display:flex;align-items:baseline;gap:2.4mm;padding:1.6mm 0;border-top:.6pt solid var(--hair)}
+  .stat:first-of-type{border-top:none;padding-top:0}
+  .stat b{font-family:var(--display);font-weight:900;font-size:24pt;line-height:1;color:var(--ink);min-width:15mm;letter-spacing:-.03em}
+  .stat span{font-size:8.4pt;line-height:1.25;color:var(--body)}
+  .tags{display:flex;flex-wrap:wrap;gap:1.4mm}
+  .tag{font-family:var(--mono);font-size:6.5pt;font-weight:500;letter-spacing:.04em;text-transform:uppercase;border:.7pt solid var(--ink);padding:.7mm 1.8mm;color:var(--ink);background:transparent}
+  .tag.r{background:var(--ink);color:var(--paper)}
+  .list{list-style:none}
+  .list li{padding:1.1mm 0;border-top:.6pt solid var(--hair);font-size:8.8pt;line-height:1.3}
+  .list li:first-child{border-top:none;padding-top:0}
+  .edu h3{font-family:var(--display);font-weight:800;font-size:10.5pt;line-height:1.15;color:var(--ink)}
+  .edu p{font-size:8.6pt;color:var(--body)}
+  .edu .yr{font-family:var(--mono);font-size:6.6pt;font-weight:600;color:var(--red);letter-spacing:.06em}
+  .edu div+div{margin-top:2.4mm}
+  .pull{font-family:var(--display);font-style:italic;font-size:11.5pt;line-height:1.25;color:var(--ink);border-top:2.6pt solid var(--ink);border-bottom:.8pt solid var(--ink);padding:2.6mm 0;margin-top:5mm}
+  .pull::before{content:"“";color:var(--red);font-weight:900;font-size:22pt;line-height:0;vertical-align:-.32em;margin-right:.6mm}
+
+  .folio{display:flex;justify-content:space-between;color:var(--muted);padding-top:1.6mm;margin-top:auto}
+
+  /* ---------- page 2 ---------- */
+  .p2head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:1.6mm}
+  .p2head .name{font-family:var(--display);font-weight:900;font-size:15pt;letter-spacing:-.02em;color:var(--ink)}
+  .section-title{font-family:var(--display);font-weight:900;font-size:26pt;letter-spacing:-.03em;line-height:1;color:var(--ink);margin:4.5mm 0 1mm}
+  .section-title em{font-weight:400;color:var(--red)}
+  .section-sub{font-style:italic;color:var(--muted);font-size:9pt;margin-bottom:3mm}
+
+  .stories{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:2.6pt solid var(--ink)}
+  .story{padding:2.8mm 3.6mm 3mm;border-left:.6pt solid var(--hair);border-bottom:.6pt solid var(--hair);display:flex;flex-direction:column;gap:1.2mm;transition:background .25s}
+  .story:nth-child(3n+1){border-left:none;padding-left:0}
+  .story .src{font-family:var(--mono);font-size:6.4pt;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--red)}
+  .story h4{font-family:var(--display);font-weight:800;font-size:11pt;line-height:1.12;color:var(--ink);letter-spacing:-.01em}
+  .story p{font-size:8.3pt;line-height:1.35;color:var(--body)}
+  .story.big h4{font-size:14pt;line-height:1.05}
+  .story.big figure{margin-top:1.6mm;height:46mm;overflow:hidden;border:.8pt solid var(--ink)}
+  .story.big figure img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:grayscale(1) contrast(1.05)}
+  .story:nth-child(n+4){border-bottom:none}
+
+  .two{display:grid;grid-template-columns:1.1fr 1fr;gap:0 7mm;margin-top:9mm}
+  .train{list-style:none}
+  .train li{display:grid;grid-template-columns:11mm 1fr;gap:2.4mm;padding:1.9mm 0;border-top:.6pt solid var(--hair)}
+  .train li:first-child{border-top:none;padding-top:0}
+  .train .y{font-family:var(--mono);font-size:7pt;font-weight:600;color:var(--red);padding-top:.5mm}
+  .train b{display:block;font-family:var(--display);font-weight:600;font-size:9.6pt;line-height:1.2;color:var(--ink)}
+  .train span{font-style:italic;color:var(--muted);font-size:8.2pt}
+  .train li.star b::after{content:" ★";color:var(--red);font-size:8pt}
+
+  .refs{display:grid;grid-template-columns:1fr 1fr;gap:2.6mm}
+  .ref{border:.7pt solid var(--ink);padding:2.4mm 2.8mm;background:rgba(255,255,255,.35)}
+  .ref b{display:block;font-family:var(--display);font-weight:800;font-size:10pt;color:var(--ink);line-height:1.15}
+  .ref span{display:block;font-size:8pt;line-height:1.3;color:var(--body)}
+  .ref i{display:block;font-family:var(--mono);font-style:normal;font-size:6.6pt;letter-spacing:.04em;color:var(--muted);margin-top:.8mm}
+  .note{font-style:italic;font-size:8pt;color:var(--muted);margin-top:2mm}
+
+  .skills-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 7mm;margin-top:10mm;align-items:start}
+  .skills-row .list li{font-size:8.6pt}
+
+  .colophon{margin-top:auto;margin-bottom:1mm;border-top:2.6pt solid var(--ink);padding-top:2.2mm;display:flex;justify-content:space-between;align-items:center;gap:6mm}
+  .colophon .big{font-family:var(--display);font-style:italic;font-size:11pt;color:var(--ink)}
+  .colophon .big a{color:var(--red);font-style:normal;font-weight:800;border-bottom:.8pt solid var(--red)}
+
+  /* ================= SCREEN ONLY: motion ================= */
+  @media screen{
+    body{padding:56px 0 110px;min-height:100vh;
+      background:radial-gradient(1200px 600px at 50% -10%,#3A352D,transparent),#211E19}
+    .sheets{display:flex;flex-direction:column;align-items:center;gap:32px}
+    .page{box-shadow:0 1px 0 rgba(255,255,255,.04),0 30px 60px -20px rgba(0,0,0,.6),0 12px 24px -12px rgba(0,0,0,.5)}
+
+    /* breaking-news ticker */
+    .ticker{position:fixed;top:0;left:0;right:0;height:34px;z-index:20;display:flex;align-items:stretch;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid var(--red)}
+    .ticker .label{background:var(--red);color:#fff;font-weight:600;padding:0 16px;display:flex;align-items:center;gap:8px;flex-shrink:0;position:relative;z-index:1}
+    .ticker .label i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+    .ticker .track{overflow:hidden;flex:1;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+    .ticker .run{display:flex;white-space:nowrap;animation:run 60s linear infinite}
+    .ticker .run span{padding:0 22px}
+    .ticker .run span::after{content:"◆";color:var(--red);margin-left:44px}
+    @keyframes run{to{transform:translateX(-50%)}}
+    @keyframes blink{50%{opacity:.2}}
+
+    /* toolbar */
+    .bar{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:8px;padding:8px;background:rgba(22,19,15,.92);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:rise .7s 1.6s both cubic-bezier(.2,.8,.2,1)}
+    .bar a,.bar button{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--paper);background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,border-color .2s,transform .2s}
+    .bar a:hover,.bar button:hover{background:rgba(255,255,255,.08);transform:translateY(-1px)}
+    .bar .primary{background:var(--red);border-color:var(--red);color:#fff}
+    .bar .primary:hover{background:#A51F25}
+    .bar svg{width:14px;height:14px}
+
+    /* press run: page arrives */
+    .page{animation:press .9s both cubic-bezier(.2,.8,.2,1)}
+    .page:nth-child(2){animation-delay:.15s}
+    @keyframes press{from{opacity:0;transform:translateY(40px) scale(.985)}}
+
+    /* rules draw across */
+    .rule,.masthead-rules .rule{animation:draw 1s .35s both cubic-bezier(.7,0,.2,1)}
+    @keyframes draw{from{transform:scaleX(0)}}
+
+    /* headline: lines slide up out of a mask */
+    h1{animation:up 1s .45s both cubic-bezier(.2,.8,.2,1)}
+    @keyframes up{from{clip-path:inset(0 0 100% 0);transform:translateY(30%)}to{clip-path:inset(0 0 -10% 0)}}
+    .kicker,.deck,.contact,.strip{animation:fade .8s both}
+    .strip{animation-delay:.25s}.kicker{animation-delay:.4s}.deck{animation-delay:.85s}.contact{animation-delay:1s}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}}
+    @keyframes rise{from{opacity:0;transform:translate(-50%,20px)}}
+
+    /* photo develops like a print */
+    .photo img{animation:develop 2.2s .9s both ease-out}
+    @keyframes develop{from{filter:grayscale(1) contrast(.6) brightness(1.7) blur(2px)}}
+    .photo:hover img{filter:grayscale(0) contrast(1);transition:filter .5s}
+
+    /* sections set in as you scroll */
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+    .reveal.in{opacity:1;transform:none}
+
+    /* hover details */
+    .story:hover{background:var(--red-soft)}
+    .story:hover h4{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:2px}
+    .job h3{background:linear-gradient(var(--red-soft),var(--red-soft)) no-repeat 0 85%/0 40%;transition:background-size .4s}
+    .job:hover h3{background-size:100% 40%}
+    .tag{transition:background .2s,color .2s}
+    .tag:hover{background:var(--red);border-color:var(--red);color:#fff}
+    .contact a:hover{color:var(--red)}
+
+    /* stop the drop cap from waiting on JS */
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .reveal{opacity:1;transform:none}
+      .ticker .run{transform:none}
+    }
+    /* small screens: shrink the sheet to fit */
+    @media (max-width:840px){ body{padding-bottom:120px} .bar{bottom:12px} .bar a,.bar button{padding:9px 12px;font-size:11px} .bar .hide-sm{display:none} }
+  }
+
+  /* ================= PRINT / PDF: static ================= */
+  @media print{
+    body{background:none}
+    .ticker,.bar{display:none!important}
+    .page{box-shadow:none;break-after:page;page-break-after:always}
+    .page:last-child{break-after:auto;page-break-after:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1!important;transform:none!important}
+  }
 </style>
 </head>
 <body>
-<div class="page">
-  <span class="blob b1"></span><span class="blob b2"></span>
 
-  <header>
-    <div class="photo"><img src="../assets/images/shreya.jpg" alt=""></div>
-    <div>
-      <h1>Shreya Shrestha</h1>
-      <p class="role">Journalist at Nepal Connect</p>
-      <div class="contact">
-        <a class="tag" style="--c:var(--pink)" href="mailto:shreyastha421@gmail.com">shreyastha421@gmail.com</a>
-        <a class="tag" style="--c:#fff" href="mailto:shreya.shrestha@nepalconnect.world">shreya.shrestha@nepalconnect.world</a>
-        <span class="tag" style="--c:var(--mint)">Bhaktapur, Nepal</span>
-        <a class="tag" style="--c:var(--sky)" href="https://www.linkedin.com/in/shreya-shrestha-7118722b6/">linkedin.com/in/shreya-shrestha-7118722b6</a>
-        <!-- Add the portfolio link here once it's live, e.g.
-        <a class="tag" style="--c:var(--sky)" href="https://shreya-portfolio.vercel.app">shreya-portfolio.vercel.app</a> -->
-      </div>
-    </div>
+<!-- screen-only ticker -->
+<div class="ticker" aria-hidden="true">
+  <div class="label"><i></i>Latest</div>
+  <div class="track"><div class="run" id="run">
+    <span>Shreya Shrestha joins Nepal Connect as Staff Writer</span>
+    <span>More than 110 bylined stories</span>
+    <span>A Promise Is Not a Home — on Kathmandu’s riverbank evictions</span>
+    <span>Thomson Reuters Foundation fellow, 2025</span>
+    <span>Beats: disasters · health &amp; rights · politics · heritage</span>
+    <span>Reporting from Bhaktapur, Nepal</span>
+  </div></div>
+</div>
+
+<div class="sheets">
+
+<!-- ======================= PAGE 1 ======================= -->
+<article class="page">
+  <div class="strip mono"><span>Curriculum Vitae</span><span class="red">Bhaktapur, Nepal</span><span>Edition 2026</span></div>
+  <div class="rule thick"></div>
+
+  <header class="masthead">
+    <p class="kicker mono">Journalist · Reporter · Storyteller</p>
+    <h1>Shreya Shrestha</h1>
+    <p class="deck">Bringing untold local stories from Nepal to a global audience.</p>
   </header>
 
-  <main>
-    <section style="--c:var(--pink)">
-      <h2>Profile</h2>
-      <p class="summary">Journalist who brings untold stories to light, with a focus on investigating issues and taking local stories from Nepal to a wider, global audience. Two years of newsroom reporting and more than 110 published stories on disasters, housing and evictions, public health, politics, and Nepal's heritage, strengthened through training programmes and fellowships.</p>
-    </section>
+  <div class="rule"></div>
+  <div class="contact">
+    <a href="tel:+9779761750816">+977 976 175 0816</a>
+    <a href="mailto:shreyastha421@gmail.com">shreyastha421@gmail.com</a>
+    <a href="mailto:shreya.shrestha@nepalconnect.world">shreya.shrestha@nepalconnect.world</a>
+    <a href="https://shreyashrestha21.com.np">shreyashrestha21.com.np</a>
+    <a href="https://www.linkedin.com/in/shreya-shrestha-7118722b6/">LinkedIn</a>
+  </div>
+  <div class="rule double"></div>
 
-    <section style="--c:var(--sky)">
-      <h2>Experience</h2>
-      <div class="job" style="--c:var(--mint)">
-        <span class="when">Aug 2026 – present</span>
-        <h3>Journalist</h3>
-        <p class="at">Nepal Connect</p>
-        <ul>
-          <li>Write long-form reports and features on human rights, development, disasters, heritage and culture for an international readership.</li>
-          <li>Reported on families evicted from Kathmandu's riverbank settlements, survivors of the 2026 Rasuwa flood, and a Hetauda refinery recovering gold from e-waste.</li>
-          <li>12 stories published in the first four months.</li>
-        </ul>
-      </div>
-      <div class="job" style="--c:var(--sky)">
-        <span class="when">Jul 2024 – Jul 2026</span>
-        <h3>News Correspondent</h3>
-        <p class="at">The Annapurna Express (Annapurna Media)</p>
-        <ul>
-          <li>Filed 99 bylined stories: news, features, interviews, profiles and obituaries.</li>
-          <li>Covered the 2025 Rasuwa flood, the aftermath of the September 2025 protests, and the 2026 elections, including the result in Bhaktapur-1.</li>
-          <li>Interviewed leaders including the country director of Plan International Nepal, the chair of Press Council Nepal and a director at inDrive.</li>
-          <li>Translated and copy edited stories for publication.</li>
-        </ul>
-      </div>
-    </section>
+  <div class="cols">
+    <div class="main">
+      <section class="reveal">
+        <h2>Profile</h2>
+        <div class="lead">
+          <figure>
+            <div class="photo"><img src="../assets/images/shreya.jpg" alt="Portrait of Shreya Shrestha"></div>
+            <figcaption>Shreya Shrestha, Staff Writer at Nepal Connect.</figcaption>
+          </figure>
+          <div>
+            <p class="lead-head">A reporter who goes where the story is.</p>
+            <p class="body"><b>Bhaktapur —</b> Journalist with a passion for storytelling and for taking local stories from Nepal to a global audience. Two years of newsroom reporting and more than 110 published stories on disasters, housing and evictions, public health, politics and heritage. Skilled in research, interviewing, copy editing and building engaging narratives for print, web and social platforms.</p>
+          </div>
+        </div>
+      </section>
 
-    <section style="--c:var(--marigold)">
-      <h2>Selected stories</h2>
-      <ul class="stories">
-        <li><a href="https://nepalconnect.world/article/a-promise-is-not-a-home"><b>A Promise Is Not a Home</b><span>Nepal Connect · Nov 2026</span></a></li>
-        <li><a href="https://nepalconnect.world/article/nepal-made-peace-with-an-empire-on-this-rock-the-flood-took-it"><b>Nepal Made Peace With an Empire on This Rock. The Flood Took It.</b><span>Nepal Connect · Oct 2026</span></a></li>
-        <li><a href="https://nepalconnect.world/article/the-company-mining-gold-from-nepal-s-e-waste"><b>The Company Mining Gold from Nepal’s E-Waste</b><span>Nepal Connect · Oct 2026</span></a></li>
-        <li><a href="https://theannapurnaexpress.com/story/64426/"><b>A year after USAID cuts, Nepal’s sex workers lose a health care lifeline</b><span>The Annapurna Express · May 2026</span></a></li>
-        <li><a href="https://theannapurnaexpress.com/story/60932/"><b>Invisible riders of Nepal’s gig economy</b><span>The Annapurna Express · Dec 2025</span></a></li>
-        <li><a href="https://theannapurnaexpress.com/story/53757/"><b>Ten years since Gorkha quake: What we lost, what we learned</b><span>The Annapurna Express · Apr 2025</span></a></li>
+      <section class="reveal">
+        <h2>Experience</h2>
+
+        <div class="job">
+          <div class="when">Aug 2026 –<br>Present<small>Kathmandu</small></div>
+          <div>
+            <h3>Staff Writer</h3>
+            <p class="at">Nepal Connect</p>
+            <ul>
+              <li>Report, interview and write long-form features on human rights, development, disasters, heritage and culture for an international readership.</li>
+              <li>Covered families evicted from Kathmandu’s riverbank settlements, survivors of the 2026 Rasuwa flood, and a Hetauda refinery recovering gold from e-waste.</li>
+              <li>Research, proofreading and editorial work; 12 stories in the first four months.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="when">Jul 2024 –<br>Jul 2026<small>Annapurna Media</small></div>
+          <div>
+            <h3>News Correspondent</h3>
+            <p class="at">The Annapurna Express</p>
+            <ul>
+              <li>Filed 99 bylined stories: news, features, interviews, profiles and obituaries.</li>
+              <li>Covered the 2025 Rasuwa flood, the aftermath of the September 2025 protests and the 2026 elections, including the Bhaktapur-1 result.</li>
+              <li>Interviewed leaders from Plan International Nepal, Press Council Nepal and inDrive.</li>
+              <li>Translated, proofread and copy edited stories to the house style book.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job compact">
+          <div class="when">Earlier<small>Digital news</small></div>
+          <div>
+            <h3>Junior News Writer</h3><p class="at">Chotkari &amp; NepalPost</p>
+            <p class="d">Selected, wrote and independently published daily news online; designed news graphics in Canva.</p>
+          </div>
+        </div>
+
+        <div class="job compact">
+          <div class="when">Earlier<small>Brand content</small></div>
+          <div>
+            <h3>Content Writer &amp; Social Media</h3><p class="at">Evamratna, White Cloud</p>
+            <p class="d">Wrote product listings, researched platforms, created photo and video posts and built customer connections.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <section class="reveal" style="--d:.15s">
+        <h2>Beats</h2>
+        <div class="tags">
+          <span class="tag r">Disasters</span><span class="tag r">Health &amp; rights</span><span class="tag">Housing</span><span class="tag">Politics</span><span class="tag">Climate</span><span class="tag">Heritage</span><span class="tag">Culture</span>
+        </div>
+      </section>
+
+      <section class="reveal edu" style="--d:.2s">
+        <h2>Education</h2>
+        <div>
+          <p class="yr">2023 – Present</p>
+          <h3>Bachelor of Arts</h3>
+          <p>Journalism &amp; English Literature · Bagiswori College, Bhaktapur</p>
+        </div>
+        <div>
+          <p class="yr">2022</p>
+          <h3>Higher Secondary (+2)</h3>
+          <p>Bagiswori College, Bhaktapur</p>
+        </div>
+      </section>
+
+      <section class="reveal" style="--d:.25s">
+        <h2>Languages</h2>
+        <ul class="list">
+          <li><b>Nepali</b> — native</li>
+          <li><b>English</b> — professional; reports &amp; translates</li>
+        </ul>
+      </section>
+
+      <p class="pull reveal" style="--d:.3s">Local stories, told carefully, for readers everywhere.</p>
+    </aside>
+  </div>
+
+  <div class="rule"></div>
+  <div class="folio mono"><span>Shreya Shrestha · CV</span><span>Continued on page 2 →</span></div>
+</article>
+
+<!-- ======================= PAGE 2 ======================= -->
+<article class="page">
+  <div class="p2head"><span class="name">Shreya Shrestha</span><span class="mono" style="color:var(--muted)">Curriculum Vitae · Page 2</span></div>
+  <div class="rule thick"></div>
+
+  <p class="section-title reveal">Selected <em>stories</em></p>
+  <p class="section-sub reveal">A few of her published pieces. The full archive is at shreyashrestha21.com.np.</p>
+
+  <div class="stories reveal">
+    <a class="story big" href="https://nepalconnect.world/article/a-promise-is-not-a-home">
+      <span class="src">Nepal Connect · Nov 2026</span>
+      <h4>A Promise Is Not a Home</h4>
+      <p>Families evicted from Kathmandu’s riverbank settlements, still waiting on the homes they were promised.</p>
+    </a>
+    <a class="story" href="https://nepalconnect.world/article/nepal-made-peace-with-an-empire-on-this-rock-the-flood-took-it">
+      <span class="src">Nepal Connect · Oct 2026</span>
+      <h4>Nepal Made Peace With an Empire on This Rock. The Flood Took It.</h4>
+      <p>A historic site swept away by the Rasuwa flood.</p>
+    </a>
+    <a class="story" href="https://nepalconnect.world/article/the-company-mining-gold-from-nepal-s-e-waste">
+      <span class="src">Nepal Connect · Oct 2026</span>
+      <h4>The Company Mining Gold from Nepal’s E-Waste</h4>
+      <p>Inside a Hetauda refinery recovering gold from discarded electronics.</p>
+    </a>
+    <a class="story" href="https://theannapurnaexpress.com/story/64426/">
+      <span class="src">Annapurna Express · May 2026</span>
+      <h4>A year after USAID cuts, Nepal’s sex workers lose a health care lifeline</h4>
+      <p>What the end of US aid meant for frontline health services.</p>
+    </a>
+    <a class="story" href="https://theannapurnaexpress.com/story/60932/">
+      <span class="src">Annapurna Express · Dec 2025</span>
+      <h4>Invisible riders of Nepal’s gig economy</h4>
+      <p>The delivery and ride-hailing workers keeping cities moving.</p>
+    </a>
+    <a class="story" href="https://theannapurnaexpress.com/story/53757/">
+      <span class="src">Annapurna Express · Apr 2025</span>
+      <h4>Ten years since Gorkha quake: What we lost, what we learned</h4>
+      <p>A decade on from the 2015 earthquake.</p>
+    </a>
+  </div>
+
+  <div class="two">
+    <section class="reveal">
+      <h2>Fellowships &amp; training</h2>
+      <ul class="train">
+        <li><span class="y">2026</span><div><b>Knight Climate Journalism: Investigative Reporting for Every Beat</b><span>Knight Center for Journalism</span></div></li>
+        <li><span class="y">2026</span><div><b>Judicial Reporting Training</b><span>Outreach Media Pvt. Ltd.</span></div></li>
+        <li><span class="y">2026</span><div><b>Provincial-Level Training, Bagmati Province</b><span>Sancharika Samuha</span></div></li>
+        <li class="star"><span class="y">2025</span><div><b>Breaking Down Barriers Fellowship</b><span>Thomson Reuters Foundation</span></div></li>
+        <li><span class="y">2025</span><div><b>Countering Mis/Disinformation through Media Literacy &amp; Inclusive Newsrooms</b><span>Media Action Nepal</span></div></li>
+        <li><span class="y">2025</span><div><b>Capacity Building on Climate Change &amp; Ecosystem-based Adaptation for Media</b><span>Ministry of Forests and Environment</span></div></li>
       </ul>
     </section>
-  </main>
 
-  <aside>
-    <section>
-      <div class="num"><b>111</b><span>published stories</span></div>
-      <div class="num"><b>2</b><span>newsrooms</span></div>
-      <div class="num"><b>2024</b><span>first byline</span></div>
-    </section>
-    <section style="--c:var(--lilac)" class="edu">
-      <h2>Education</h2>
-      <h3>BA in Journalism &amp; English Literature</h3>
-      <p>Third year, in progress</p>
-    </section>
-    <section style="--c:var(--mint)">
-      <h2>Skills</h2>
-      <div class="pills">
-        <span class="tag" style="--c:#fff">Field reporting</span>
-        <span class="tag" style="--c:#fff">Interviews</span>
-        <span class="tag" style="--c:#fff">Profiles</span>
-        <span class="tag" style="--c:#fff">Long-form features</span>
-        <span class="tag" style="--c:#fff">Breaking news</span>
-        <span class="tag" style="--c:#fff">Copy editing</span>
-        <span class="tag" style="--c:#fff">Translation</span>
+    <section class="reveal" style="--d:.1s">
+      <h2>References</h2>
+      <div class="refs">
+        <div class="ref"><b>Kushal Basnet</b><span>Managing Editor, Nepal Connect</span><i>+977 986-6274765</i></div>
+        <div class="ref"><b>Barend Toet</b><span>Editor, Nepal Connect</span><i>+31 6 25095913</i></div>
+        <div class="ref"><b>Kamal D. Bhattarai</b><span>Editor, The Annapurna Express</span><i>+977 984-1522898</i></div>
+        <div class="ref"><b>Pratik Ghimire</b><span>Correspondent, The Annapurna Express</span><i>+977 985-1233150</i></div>
       </div>
     </section>
-    <section style="--c:var(--tomato)">
-      <h2>Languages</h2>
-      <p>Nepali · English</p>
+  </div>
+
+  <div class="skills-row">
+    <section class="reveal">
+      <h2>Reporting</h2>
+      <ul class="list">
+        <li>Field reporting &amp; interviewing</li>
+        <li>Long-form features &amp; profiles</li>
+        <li>Breaking news</li>
+        <li>Research &amp; fact-checking</li>
+      </ul>
     </section>
-    <section style="--c:var(--marigold)">
-      <h2>Beats</h2>
-      <div class="pills">
-        <span class="tag" style="--c:var(--sky)">Disasters</span>
-        <span class="tag" style="--c:var(--mint)">Health &amp; rights</span>
-        <span class="tag" style="--c:var(--lilac)">Politics</span>
-        <span class="tag" style="--c:var(--marigold)">Culture</span>
-        <span class="tag" style="--c:var(--pink)">Heritage</span>
-      </div>
+    <section class="reveal" style="--d:.08s">
+      <h2>Editing</h2>
+      <ul class="list">
+        <li>Copy editing to a style book</li>
+        <li>Proofreading</li>
+        <li>Nepali ↔ English translation</li>
+        <li>Editorial planning</li>
+      </ul>
     </section>
-  </aside>
+    <section class="reveal" style="--d:.16s">
+      <h2>Digital &amp; people</h2>
+      <ul class="list">
+        <li>Social media &amp; Canva</li>
+        <li>Public relations</li>
+        <li>Project management</li>
+        <li>Teamwork &amp; communication</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="colophon">
+    <p class="big">Read every story at <a href="https://shreyashrestha21.com.np">shreyashrestha21.com.np</a></p>
+    <span class="mono" style="color:var(--muted)">— 30 —</span>
+  </div>
+</article>
 </div>
+
+<!-- screen-only toolbar -->
+<nav class="bar" aria-label="CV actions">
+  <a class="hide-sm" href="../index.html">← Portfolio</a>
+  <button type="button" onclick="window.print()" class="hide-sm">Print</button>
+  <a class="primary" href="../assets/Shreya-Shrestha-CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download PDF</a>
+</nav>
+
+<script>
+(function(){
+  // duplicate ticker items so the loop is seamless
+  var run=document.getElementById('run'); if(run) run.innerHTML+=run.innerHTML;
+
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);} });
+    },{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  }
+
+  // count-up numbers
+  if(!reduce){
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var end=+el.dataset.count,t0=null,dur=1400; el.textContent='0';
+      setTimeout(function(){
+        requestAnimationFrame(function step(t){
+          if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+          el.textContent=Math.round(end*e); if(p<1)requestAnimationFrame(step);
+        });
+      },900);
+    });
+  }
+
+  // fit the A4 sheets on narrow screens
+  function fit(){
+    var w=document.documentElement.clientWidth, px=210*96/25.4+24;
+    document.querySelector('.sheets').style.zoom = w<px ? (w/px).toFixed(3) : '';
+  }
+  fit(); addEventListener('resize',fit);
+  // make sure the print version is complete even mid-animation
+  addEventListener('beforeprint',function(){
+    els.forEach(function(e){e.classList.add('in')});
+    document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=el.dataset.count});
+  });
+})();
+</script>
 </body>
 </html>
